@@ -224,6 +224,22 @@ static hasString()
 Returns whether the clipboard has content or is empty.
 Can check if there is a content in clipboard without triggering PasteBoard notification for iOS 14+
 
+#### `getHistory()`
+
+```jsx
+static getHistory()
+```
+
+Returns the clipboard text history, newest first. Each entry contains a unique `id`, the copied `text`, and a `timestamp`. History is capped at 100 entries and repeated text copied within a short window is ignored.
+
+#### `clearHistory()`
+
+```jsx
+static clearHistory()
+```
+
+Clears all clipboard history entries.
+
 #### `hasURL()`
 
 ```jsx
@@ -256,7 +272,7 @@ Can check if there is a WebURL content in clipboard without triggering PasteBoar
 
 ### useClipboard
 
-`useClipboard` is a utility hooks for the `Clipboard` module. `data` contains the content stored in the clipboard.
+`useClipboard` is a utility hook for the `Clipboard` module. `data` contains the content stored in the clipboard, and `history` contains the clipboard text history.
 
 ```jsx
 import React, {useEffect} from 'react';
@@ -264,7 +280,7 @@ import {Text} from 'react-native';
 import {useClipboard} from '@react-native-clipboard/clipboard';
 
 export const HooksSample = () => {
-  const [data, setString] = useClipboard();
+  const [data, setString, history] = useClipboard();
 
   useEffect(() => {
     setString('hello world');

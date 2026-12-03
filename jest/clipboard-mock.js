@@ -13,15 +13,19 @@ const ClipboardMock = {
 	hasImage: jest.fn().mockResolvedValue(true),
 	hasURL: jest.fn().mockResolvedValue(true),
 	addListener: jest.fn(),
+	getHistory: jest.fn(() => []),
+	clearHistory: jest.fn(),
 	removeAllListeners: jest.fn(),
 	getEnforcing: jest.fn(),
 };
 
-const useClipboard = jest.fn(() => ["mockString", jest.fn()]);
+const useClipboard = jest.fn(() => ["mockString", jest.fn(), []]);
+const useClipboardHistory = jest.fn(() => [[], jest.fn()]);
 
 const RNCClipboardMock = {
 	...ClipboardMock,
 	useClipboard,
+	useClipboardHistory,
 };
 
 module.exports = RNCClipboardMock;

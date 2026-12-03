@@ -1,3 +1,5 @@
+import { recordClipboardHistory } from "./ClipboardHistory";
+
 declare let navigator: {
 	clipboard: {
 		readText(): Promise<string>;
@@ -20,6 +22,10 @@ export const Clipboard = {
 	},
 
 	setString(content: string) {
+		recordClipboardHistory(content, {
+			currentText: content,
+			source: "local",
+		});
 		if (navigator?.clipboard) {
 			navigator.clipboard.writeText(content);
 		} else {

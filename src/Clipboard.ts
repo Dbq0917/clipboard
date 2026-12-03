@@ -1,4 +1,10 @@
 import { type EmitterSubscription, Platform } from "react-native";
+import {
+	type ClipboardHistoryEntry,
+	clearClipboardHistory,
+	getClipboardHistory,
+	recordClipboardHistory,
+} from "./ClipboardHistory";
 import NativeClipboard, {
 	addListener,
 	removeAllListeners,
@@ -93,6 +99,10 @@ export const Clipboard = {
 	 */
 	setString(content: string) {
 		NativeClipboard.setString(content);
+		recordClipboardHistory(content, {
+			currentText: content,
+			source: "local",
+		});
 	},
 	/**
 	 * Set content of string array type. You can use following code to set clipboard content
@@ -193,6 +203,21 @@ export const Clipboard = {
 	 */
 	addListener(callback: () => void): EmitterSubscription {
 		return addListener(callback);
+	},
+
+	/**
+	 * Returns the clipboard text history, newest first.
+	 * Each entry contains a unique id, the copied text, and a timestamp.
+	 */
+	getHistory(): ClipboardHistoryEntry[] {
+		return getClipboardHistory();
+	},
+
+	/**
+	 * Clears all clipboard history entries.
+	 */
+	clearHistory() {
+		clearClipboardHistory();
 	},
 
 	/**
